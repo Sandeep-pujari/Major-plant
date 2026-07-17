@@ -10,10 +10,10 @@ import sys
 os.environ["MPLBACKEND"] = "Agg"
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
-# Add parent directory to sys.path so we can import detect
-parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if parent_dir not in sys.path:
-    sys.path.append(parent_dir)
+# Add current directory to sys.path so we can import detect
+current_dir = os.path.dirname(os.path.abspath(__file__))
+if current_dir not in sys.path:
+    sys.path.append(current_dir)
 
 import detect
 from tensorflow.keras.models import load_model
@@ -37,7 +37,7 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'bmp', 'webp'}
 # Pre-load the model when starting up
 # In Flask's debug mode, to prevent loading twice, check WERKZEUG_RUN_MAIN
 model = None
-model_path = os.path.join(parent_dir, "model.keras")
+model_path = os.path.join(app.config['UPLOAD_FOLDER'], "model.keras")
 
 if not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
     try:
@@ -177,7 +177,7 @@ def predict():
         global model
         if model is None:
             # Lazy load model if it was not loaded on startup
-            model_path = os.path.join(parent_dir, "model.keras")
+            model_path = os.path.join(app.config['UPLOAD_FOLDER'], "model.keras")
             model = load_model(model_path, compile=False)
             
         # Run inference in-memory

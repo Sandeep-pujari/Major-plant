@@ -21,14 +21,12 @@ The system combines a deep convolutional neural network (MobileNet) with traditi
 ```text
 ├── webUI/
 │   ├── app.py              # Flask server (model preloaded & warmed up on startup)
+│   ├── detect.py           # Standalone prediction and validation logic
+│   ├── requirements.txt    # Project dependencies
 │   ├── static/             # Frontend assets (CSS styling, Chart.js logic)
 │   ├── templates/          # HTML Templates (Interactive dashboard UI)
-│   └── uploads/            # Temporary directory for image uploads
-├── detect.py               # Standalone production inference script (CLI-compatible)
-├── train.py                # MobileNet training and evaluation pipeline
-├── model.keras             # Trained 16MB MobileNet model weights
-├── invalid_specimen.png    # Test specimen image used for invalid upload checks
-└── results/                # Evaluation reports, confusion matrices, and training logs
+│   └── uploads/            # Upload directory
+│       └── model.keras     # Trained 16MB MobileNet model weights
 ```
 
 ---
@@ -39,10 +37,11 @@ The system combines a deep convolutional neural network (MobileNet) with traditi
 Make sure you have **Python 3.10+** installed.
 
 ### 1. Install Dependencies
-Install all required libraries including TensorFlow, OpenCV, Flask, and NumPy:
+Install all required libraries using the requirements file:
 ```bash
-pip install tensorflow opencv-python pillow flask numpy matplotlib scikit-learn seaborn
+pip install -r webUI/requirements.txt
 ```
+*(Note: OpenCV and Pillow require native headers installed automatically via pip)*
 
 ### 2. Run the Web Interface
 Start the local development server:
@@ -57,7 +56,7 @@ Open your browser and navigate to `http://127.0.0.1:5000` to access the interact
 
 You can also run inference directly on any image from your terminal:
 ```bash
-python detect.py path/to/your/image.png
+python webUI/detect.py path/to/your/image.png
 ```
 
 This will run structural validation, morphology filters, deep learning inference, and print a formatted decision report directly to standard output before displaying the result in a Matplotlib pop-up.
